@@ -18,7 +18,8 @@ layout: default
 		<ul>
 			<li>
 				<div class="post-date code">
-					<span>{{ post.date | date: "%b %d" }}</span>
+					{%- assign mes = post.date | date: "%-m" | minus: 1 -%}
+					<span>{{ post.date | date: "%d" }} {{ site.data.meses.abreviado[mes] }}</span>
 				</div>
 				<div class="title">
 					<a href="{{ post.url | prepend: site.baseurl | prepend: site.url }}">{{ post.title }}</a>

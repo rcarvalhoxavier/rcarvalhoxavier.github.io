@@ -1,9 +1,10 @@
 ---
 title: Raspberry PI 3 + RaspPlex + Google Drive (Rclone) + NAS (samba)
 updated: 2019-02-20 00:04
+description: "Links e dicas para montar um Raspberry Pi 3 B+ com Plex, backup no Google Drive com Rclone, NAS com Samba, VNC, Transmission e HD em HFS+."
 ---
 
-**NOTE:**  Estou atualizando esse post com a evolução do projeto
+**Nota:** Estou atualizando esse post com a evolução do projeto
 
 ## Raspberry Pi 3
 

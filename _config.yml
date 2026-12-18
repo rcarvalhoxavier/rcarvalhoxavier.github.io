@@ -1,15 +1,17 @@
 # Site Info
 title:              "@rcarvalhoxavier"
-description:        ""
-author_name:        "Rodrigo Xavier" # change this to your name
+description:        "Blog do Rodrigo Xavier: anotações sobre problemas de tecnologia que eu vivenciei e consegui resolver (ou não)."
+author_name:        "Rodrigo Xavier"
 logo_url:           https://avatars1.githubusercontent.com/u/794140?v=4 # Get it from GitHub API: https://api.github.com/users/<username>
+lang:               pt-BR
 
 # Site Settings
 url:                https://rcarvalhoxavier.dev # main url
-baseurl:            
+baseurl:            ""
 permalink:          /:title # Post permalink
 timezone:           America/Sao_Paulo # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-mathjax:            true  # enables support for mathjax - set to 'false' to disable
+mathjax:            false # true carrega o MathJax em todas as páginas; prefira `mathjax: true` no front matter do post que precisar
+social_share_previews: true
 
 # Site Build
 highlighter:        rouge
@@ -20,15 +22,18 @@ sass:
     style:          :compressed
 
 # Other Params
-include:            [ "robots.txt","google11f757016dcfbfb9.html" ]
-exclude:            [ "LICENSE", "README.md", "CNAME", "vendor", "Gemfile", "script" ]
+include:            [ "robots.txt", "google11f757016dcfbfb9.html" ]
+exclude:            [ "LICENSE", "README.md", "CNAME", "vendor", "Gemfile", "Gemfile.lock", "script", ".github" ]
 plugins:
   - jekyll-remote-theme
-remote_theme: heiswayi/the-plain
+  - jekyll-sitemap
+  - jekyll-feed
+# Tema fixado em um commit para que mudanças no repositório do tema não alterem o site sem aviso.
+remote_theme: heiswayi/the-plain@06b83e3f4440f7e7748fb35e419aae06831c96bd
 
-# Google Analytics
-google_analytics: UA-134903127-1
-
+# Google Analytics 4: descomente e preencha com o ID de medição (G-XXXXXXXXXX).
+# O antigo ID do Universal Analytics (UA-134903127-1) foi desativado pelo Google em 2023.
+# google_analytics: G-XXXXXXXXXX
 
 defaults:
   -
@@ -46,3 +51,8 @@ defaults:
       type:         "posts"
     values:
       layout:       "post"
+  -
+    scope:
+      path:         "google11f757016dcfbfb9.html"
+    values:
+      sitemap:      false
