@@ -1,0 +1,33 @@
+---
+layout: default
+---
+
+{%- assign mes = page.date | date: "%-m" | minus: 1 -%}
+<article>
+
+	<div class="center">
+		<h1 class="title">{{ page.title }}</h1>
+		<time class="code" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d" }} de {{ site.data.meses.completo[mes] }} de {{ page.date | date: "%Y" }}</time>
+		{%- if page.updated %}
+		{%- assign mes_upd = page.updated | date: "%-m" | minus: 1 %}
+		<br><small class="code">atualizado em {{ page.updated | date: "%-d" }} de {{ site.data.meses.completo[mes_upd] }} de {{ page.updated | date: "%Y" }}</small>
+		{%- endif %}
+	</div>
+
+	<div class="divider"></div>
+
+	{{ content }}
+
+</article>
+
+<div class="page-navigation code">
+	{% if page.next.url %}
+		<a class="next" href="{{ page.next.url | prepend: site.baseurl | prepend: site.url }}" title="PRÓXIMO: {{ page.next.title }}">&lt;&lt;</a>
+		<span> &middot; </span>
+	{% endif %}
+		<a class="home" href="{{ "/" | prepend: site.baseurl | prepend: site.url }}" title="Voltar para o início">Início</a>
+	{% if page.previous.url %}
+		<span> &middot; </span>
+		<a class="prev" href="{{ page.previous.url | prepend: site.baseurl | prepend: site.url }}" title="ANTERIOR: {{ page.previous.title }}">&gt;&gt;</a>
+	{% endif %}
+</div>

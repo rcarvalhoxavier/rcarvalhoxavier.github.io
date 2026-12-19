@@ -1,3 +1,11 @@
 source "https://rubygems.org"
-gem 'jekyll-remote-theme'
-gem 'html-proofer'
+
+# Mesmas versões usadas pelo GitHub Pages (inclui jekyll, jekyll-remote-theme,
+# jekyll-sitemap e jekyll-feed).
+gem "github-pages", group: :jekyll_plugins
+
+gem "webrick" # necessário para `jekyll serve` no Ruby 3+
+
+group :test do
+  gem "html-proofer", "~> 5.0"
+end

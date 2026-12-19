@@ -1,0 +1,23 @@
+name: Verificar site
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      LANG: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Gerar o site
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+      - name: Verificar HTML e links internos
+        run: bundle exec htmlproofer ./_site --disable-external --no-enforce-https --swap-urls '^https\://rcarvalhoxavier\.dev:'
