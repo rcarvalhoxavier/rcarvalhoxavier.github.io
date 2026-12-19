@@ -29,4 +29,8 @@ layout: default
 
 	{% endfor %}
 
+	{% if site.posts.size == 0 %}
+		<p class="center">Novos posts em breve.</p>
+	{% endif %}
+
 </section>
